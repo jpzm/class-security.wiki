@@ -69,48 +69,52 @@ como descrito abaixo.
 $ gcc example.c -o example
 ```
 
-Em alguns casos, é necessário adicionar algumas opções ao processo
-de compilação.
-Se algum problema for identificado mais adiante, talvez seja necessário
-passar algumas opções para o compilador ou *linker*.
+Em alguns casos, é necessário adicionar algumas opções ao
+processo de compilação.
+Se algum problema for identificado mais adiante, talvez seja
+necessário passar algumas opções para o compilador ou
+*linker*.
 Se for esse o caso, para compilar o código, utilize as opções
-`-fno-stack-protector` do compilador `gcc` (para desabilitar a
-verificação extra do compilador para *buffer overflow*) e `-z execstack`
-para que o `gcc` repasse para o *linker* `ld` a opção `execstack` (para
-definir que o código objeto gerado possua um *stack* executável).
+`-fno-stack-protector` do compilador `gcc` (para desabilitar
+a verificação extra do compilador para *buffer overflow*) e
+`-z execstack` para que o `gcc` repasse para o *linker* `ld`
+a opção `execstack` (para definir que o código objeto gerado
+possua um *stack* executável).
 
 ```console
 $ gcc -fno-stack-protector -zexecstack example.c -o example
 ```
 
-> **NOTA** - A opção de proteção da pilha (`-fstack-protector`) foi
-  introduzida no GCC 4.1 em 2005 como uma forma de tentar dificultar a
-  exploração de *buffer overflow* ([ler mais](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_(GCC))).
+> **NOTA** - A opção de proteção da pilha (`-fstack-protector`)
+> foi introduzida no GCC 4.1 em 2005 como uma forma de
+> dificultar a exploração de *buffer overflow*
+> ([ler mais](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_(GCC))).
 
 ## Limites
 
-O código objeto compilado deve receber uma *string* como argumento
-via terminal e, utilização da função `strcpy()` copiar essa
-*string* na posição de memória associada à variável `buffer`.
-Após isso, o conteúdo em `buffer` é apresentado no terminal pela
-função `printf()`.
+O código objeto compilado deve receber uma *string* como
+argumento via terminal e, utilização da função `strcpy()`
+copiar essa *string* na posição de memória associada à
+variável `buffer`.
+Após isso, o conteúdo em `buffer` é apresentado no terminal
+pela função `printf()`.
 
 ```console
 $ ./example my-content-by-argument
 my-content-by-argument
 ```
 
-Como no código não há limitação da quantidade de caracteres que
-podem ser copiados para `buffer`, é possível criar uma *string*
-grande o suficiente para escrever nas posições de memória além
-dos 512 bytes associados à variável.
+Como no código não há limitação da quantidade de caracteres
+que podem ser copiados para `buffer`, é possível criar uma
+*string* grande o suficiente para escrever nas posições de
+memória além dos 512 *bytes* associados à variável.
 
 Dessa forma, é possível tentar sobrescrever o registrador de
-instrução que fica nas posições de memória mais altas da memória
-do programa.
-Utilizando alguma linguagem de *script* para gerar *strings* do
-tamanho desejado pode ajudar a descobrir o tamanho necessário para
-que esse registrador seja alterado.
+instrução que fica nas posições de memória mais altas da
+memória do programa.
+Utilizando alguma linguagem de *script* para gerar *strings*
+do tamanho desejado pode ajudar a descobrir o tamanho
+necessário para que esse registrador seja alterado.
 
 Abaixo é demonstrado como utilizar o `python` para criar uma
 *string* de A's de tamanho 70.
@@ -119,12 +123,12 @@ Abaixo é demonstrado como utilizar o `python` para criar uma
 $ ./example $(python -c "print('A' * 70)")
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 ```
-Para descobrir qual o valor correto, deve-se aumentar o tamanho até
-que occorra uma falha de segmentação (*segmentation fault*).
-Como a variável `buffer` possui 512 *bytes* alocados, deve-se utilizar
-um valor inicial maior que 512.
-Esse valor deve ser aumentado até que apareca menssagem de falha de
-segmentação.
+Para descobrir qual o valor correto, deve-se aumentar o tamanho
+até que occorra uma falha de segmentação (*segmentation fault*).
+Como a variável `buffer` possui 512 *bytes* alocados, deve-se
+utilizar um valor inicial maior que 512.
+Esse valor deve ser aumentado até que apareca menssagem de falha
+de segmentação.
 
 ```console
 $ ./example $(python -c "print('A' * 520)")
@@ -133,15 +137,17 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 Segmentation fault
 ```
 
-A seguir é utilizado o *debugger* GDB para analisar a execução do
-programa objeto e tentar idenficar como executar a função `secret()`.
+A seguir é utilizado o *debugger* GDB para analisar a execução
+do programa objeto e tentar idenficar como executar a função
+`secret()`.
 
 ## Revelação
 
-O [GNU Project Debugger](https://www.sourceware.org/gdb/) pode ser
-utilizado no terminal com o comando `gdb`.
+O [GNU Project Debugger](https://www.sourceware.org/gdb/) pode
+ser utilizado no terminal com o comando `gdb`.
 A seguir ele é utilizado para carregar o código objeto `example`
-com a opção `--quiet` para suprimir mensagens indesejadas.
+com a opção `--quiet` para suprimir mensagens introdutórias e
+de *copyright*.
 
 ```gdb
 $ gdb --quiet example
@@ -182,8 +188,8 @@ Essa função tem como finalidade executar a inicialização necessária do ambi
 de execução, chamar a função principal `main()` do programa com os argumentos
 apropriados e manipular o seu retorno.
 Dado que a falha de segmentação ocorreu na instrução presente na posição de
-memória 0x00007ffff7e04d00, é possível utilizar o comando `disassemble`
-para verificar a instrução em *assembly*.
+memória `0x00007ffff7e04d00`, é possível utilizar o comando `disassemble`
+para verificar a instrução em linguagem de montagem (*assembly*).
 
 ```gdb
 (gdb) disassemble 0x00007ffff7e04d00,+1
@@ -192,26 +198,64 @@ Dump of assembler code from 0x7ffff7e04d00 to 0x7ffff7e04d01:
 End of assembler dump.
 (gdb) 
 ```
-
-A fim de entender a falha de segmentação, deve-se verificar alguns registradores
-que no momento em que ela occoreu.
+A instrução que causou a falha de segmentação (`mov (%rax),%rdx`)
+lê o counteúdo da posição de memória armazenada em `rax` e armazena-o
+no registrador `rdx`.
+Para entender a falha de segmentação, é possível verificar o valor
+desses registradores no momento em que ela occoreu.
 Isso pode ser feito em seguida pelo comando `info registers` do `gdb`.
+
+```gdb
+(gdb) info registers
+rax            0x0                 0
+[...]
+rbp            0x4141414141414141  0x4141414141414141
+[...]
+rip            0x7ffff7df4d00      0x7ffff7df4d00 <__libc_start_main+224>
+[...]
+(gdb) 
+```
+
+É possível verificar que o endereço armazenado em `rax` é `0x0`, logo
+a tentativa de ler essa posição de memória causou a falha de segmentação.
+
+O que pode-se verificar é que, ao explorar o *buffer overflow* passando
+uma *string* de 520 caracters `'A'`, o registrador `rbp` foi sobrescrito
+com o valor `0x4141414141414141` (equivalente em ASCII a `AAAAAAAA`).
+O registrador `rbp`, denominado *base pointer*, aponta para a base do
+*stack frame* atual.
+Pode-se aumentar a *string* do argumento para verificar qual outro
+registrador pode ser alterado.
+
+```gdb
+(gdb) run $(python -c "print('A' * 520 + 'BBBBBB')")
+Starting program: /home/security/example $(python -c "print('A' * 520 + 'BBBBBB')")
+[...]
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBB
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000424242424242 in ?? ()
+(gdb)
+```
+
+No exemplo acima, foi adicionada a sequência `'BBBBBB'` ao final da *string*.
+Isso fez com que o endereço de falha de segmentação fosse alterado para
+`0x0000424242424242` (sendo que `0x42` é `B` em ASCII).
 
 ```gdb
 (gdb) info registers
 [...]
 rbp            0x4141414141414141  0x4141414141414141
-rsp            0x7fffffffdf60      0x7fffffffdf60
 [...]
-(gdb) 
+rip            0x424242424242      0x424242424242
+[...]
+(gdb)
 ```
-O registrador `rbp`, denominado *base pointer*, aponta para a base do
-*stack frame* atual.
-Já o registrador `rsp`, denominado *stack pointer*, aponta para o topo do
-*stack frame* atual.
-O que pode-se verificar é que ao explorar o *buffer overflow* passando
-uma *string* de 520 caracters `'A'`, o registrador `rbp` foi sobrescrito
-com o valor `0x4141414141414141` (equivalente em ASCII a `AAAAAAAA`).
+Verificando novamente os registradores é possível identificar que o o
+registrador `rip` foi alterado para conter a string `'BBBBBB'`
+(ou seja, o endereço `0x424242424242`).
+O registrador de propósito específico `rip` guarda o endereço de memória
+da próxima instrução a ser executada no seguimento de código do programa.
 
 ## Revelação
 
