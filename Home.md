@@ -285,3 +285,6 @@ Program received signal SIGILL, Illegal instruction.
 0x00007fffffffe048 in ?? ()
 (gdb) 
 ```
+
+Com a saída de texto do programa `'access granted!'`, confirma-se que a
+função `secret()` foi executada.
