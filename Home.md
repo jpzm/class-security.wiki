@@ -84,8 +84,8 @@ $ gcc -fno-stack-protector -zexecstack example.c -o example
 ```
 
 > **NOTA** - A opção de proteção da pilha (`-fstack-protector`) foi
-  introduzida no GCC 4.1 em 2005 [[1](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_(GCC))]
-  como uma forma de tentar dificultar a exploração de *buffer overflow*.
+  introduzida no GCC 4.1 em 2005 como uma forma de tentar dificultar a
+  exploração de *buffer overflow* ([ler mais](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_(GCC))).
 
 ## Limites
 
@@ -172,6 +172,31 @@ Program received signal SIGSEGV, Segmentation fault.
 (gdb) 
 ```
 
+Agora, dentro do *debugger*, é possível verificar que a falha de segmentação
+ocorre na função
+[`__libc_start_main()`](https://refspecs.linuxbase.org/LSB_3.1.0/LSB-generic/LSB-generic/baselib---libc-start-main-.html)
+definida na linha 308 do arquivo `csu/libc-start.c` da
+[GNU C Library](https://www.gnu.org/software/libc/),
+quando compilada.
+Essa função tem como finalidade executar a inicialização necessária do ambiente
+de execução, chamar a função principal `main()` do programa com os argumentos
+apropriados e manipular o seu retorno.
+Dado que a falha de segmentação ocorreu na instrução presente na posição de
+memória 0x00007ffff7e04d00, é possível utilizar o comando `disassemble`
+para verificar a instrução em *assembly*.
+
+```gdb
+(gdb) disassemble 0x00007ffff7e04d00,+1
+Dump of assembler code from 0x7ffff7e04d00 to 0x7ffff7e04d01:
+=> 0x00007ffff7e04d00 <__libc_start_main+224>:	mov    (%rax),%rdx
+End of assembler dump.
+(gdb) 
+```
+
+A fim de entender a falha de segmentação, deve-se verificar alguns registradores
+que no momento em que ela occoreu.
+Isso pode ser feito em seguida pelo comando `info registers` do `gdb`.
+
 ```gdb
 (gdb) info registers
 [...]
@@ -187,6 +212,8 @@ Já o registrador `rsp`, denominado *stack pointer*, aponta para o topo do
 O que pode-se verificar é que ao explorar o *buffer overflow* passando
 uma *string* de 520 caracters `'A'`, o registrador `rbp` foi sobrescrito
 com o valor `0x4141414141414141` (equivalente em ASCII a `AAAAAAAA`).
+
+## Revelação
 
 ```gdb
 (gdb) info address secret
