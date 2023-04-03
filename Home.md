@@ -252,12 +252,14 @@ rip            0x424242424242      0x424242424242
 (gdb)
 ```
 Verificando novamente os registradores é possível identificar que o o
-registrador `rip` foi alterado para conter a string `'BBBBBB'`
+registrador `rip` foi alterado para conter a *string* `'BBBBBB'`
 (ou seja, o endereço `0x424242424242`).
 O registrador de propósito específico `rip` guarda o endereço de memória
 da próxima instrução a ser executada no seguimento de código do programa.
+Portanto, é possível utilizar o *buffer overflow* para forçar que um
+endereço de memória específico seja executado.
 
-## Revelação
+## Sucesso
 
 ```gdb
 (gdb) info address secret
