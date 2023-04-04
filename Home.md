@@ -300,6 +300,24 @@ mov ebx, 0
 int 0x80
 ```
 
+```console
+$ uname -m
+x86_64
+```
+
+```console
+$ nasm -f elf64 example.asm
+```
+
+```console
+$ ld example.o -o example
+```
+
+```console
+$ ./example
+sucess!
+```
+
 ```gdb
 (gdb) x/32x ($rsp - 550)
 0x7fffffffdd0a:	0x55555555	0xe0180000	0x7fffffff	0x75f60000
