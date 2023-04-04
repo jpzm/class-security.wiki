@@ -280,6 +280,26 @@ Com a saída de texto do programa `'access granted!'`, confirma-se que a funçã
 
 # Code Injection
 
+```nasm
+section .data          ; segmento de dados
+msg db "sucess!", 0x0a ; string + '\n'
+
+section .text          ; segmento de texto
+global _start          ; ponteiro de entrada padrao
+
+_start:
+
+mov eax, 4
+mov ebx, 1
+mov ecx, msg
+mov edx, 8
+int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+
 ```gdb
 (gdb) x/32x ($rsp - 550)
 0x7fffffffdd0a:	0x55555555	0xe0180000	0x7fffffff	0x75f60000
