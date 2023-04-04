@@ -290,44 +290,48 @@ No arquivo `/usr/include/unistd.h`.
 [...]
 ```
 
-No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_32.h`.
+```console
+$ uname -m
+x86_64
+```
+
+No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
 
 
 ```c
 [...]
-#define __NR_exit 1
-#define __NR_fork 2
-#define __NR_read 3
-#define __NR_write 4
+#define __NR_read 0
+#define __NR_write 1
+#define __NR_open 2
+#define __NR_close 3
 [...]
+#define __NR_execve 59
+#define __NR_exit 60
+[...]
+
 ```
 
 
 
 ```nasm
-section .data          ; segmento de dados
-msg db "sucess!", 0x0a ; string + '\n'
+        global start           ; ponteiro de entrada padrao
+        section .text          ; segmento de texto
 
-section .text          ; segmento de texto
-global _start          ; ponteiro de entrada padrao
+start:  mov eax, 1
+        mov ebx, 1
+        mov ecx, msg
+        mov edx, 8
+        syscall
 
-_start:
+        mov eax, 60
+        mov ebx, 0
+        syscall
 
-mov eax, 4
-mov ebx, 1
-mov ecx, msg
-mov edx, 8
-int 0x80
-
-mov eax, 1
-mov ebx, 0
-int 0x80
+        section .data          ; segmento de dados
+msg:    db "success!", 0x0a    ; string + '\n'
 ```
 
-```console
-$ uname -m
-x86_64
-```
+
 
 ```console
 $ nasm -f elf64 example.asm
