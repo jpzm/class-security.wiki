@@ -326,6 +326,11 @@ $ ./example
 sucess!
 ```
 
+```console
+$ echo $?
+0
+```
+
 ```gdb
 (gdb) x/32x ($rsp - 550)
 0x7fffffffdd0a:	0x55555555	0xe0180000	0x7fffffff	0x75f60000
