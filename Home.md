@@ -314,21 +314,21 @@ No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
 
 
 ```nasm
-        global start           ; ponteiro de entrada padrao
+        global _start          ; ponteiro de entrada padrao
+
         section .text          ; segmento de texto
-
-start:  mov eax, 1
-        mov ebx, 1
-        mov ecx, msg
-        mov edx, 8
-        syscall
-
-        mov eax, 60
-        mov ebx, 0
-        syscall
+_start: mov rax, 1             ; rax <- write syscall number 
+        mov rdi, 1             ; write 1o parametro (stdout)
+        mov rsi, msg           ; write 2o parametro (string)
+        mov rdx, 9             ; write 3o parametro (length)
+        syscall                ; chamada de sistema
+        mov rax, 60            ; rax <- exit syscall number
+        mov rdi, 0             ; exit 1o parametro (0)
+        syscall                ; chamada de sistema
 
         section .data          ; segmento de dados
-msg:    db "success!", 0x0a    ; string + '\n'
+msg:    db "success!", 0x0a    ; mensagem + '\n'
+
 ```
 
 
