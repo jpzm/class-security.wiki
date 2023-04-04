@@ -283,10 +283,26 @@ Com a saída de texto do programa `'access granted!'`, confirma-se que a funçã
 No arquivo `/usr/include/unistd.h`.
 
 ```c
+[...]
 #define	STDIN_FILENO	0	/* Standard input.  */
 #define	STDOUT_FILENO	1	/* Standard output.  */
 #define	STDERR_FILENO	2	/* Standard error output.  */
+[...]
 ```
+
+No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_32.h`.
+
+
+```c
+[...]
+#define __NR_exit 1
+#define __NR_fork 2
+#define __NR_read 3
+#define __NR_write 4
+[...]
+```
+
+
 
 ```nasm
 section .data          ; segmento de dados
