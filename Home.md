@@ -365,6 +365,15 @@ Nesse experimeto, o tipo deve ser ELF64, uma vez que a arquitetura da máquina �
 O programa `nasm` utiliza a descrição em linguagem de montagem `minimal.asm` para criar o código objeto `minimal.o` no formato ELF64.
 Após isso, o programa `ld` processa o código objeto `minimal.o` para criar o arquivo executável `minimal` (nome indicado pela opção `-o`).
 
+```console
+$ ./minimal
+$ echo $?
+0
+```
+
+Como esperado, a execução do programa inicia e termina com sucesso.
+É possível verificar o valor de retorno da chamada de sistema `exit(0)` imprimindo com o comando `echo` o conteúdo da variável de ambiente `$?`, que guarda o falor de retorno do último programa executado.
+
 ## Shellcode
 
 No arquivo `/usr/include/unistd.h`.
