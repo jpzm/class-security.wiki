@@ -291,15 +291,20 @@ $ uname -svm
 Linux #1 SMP Debian 5.10.92-1 (2022-01-18) x86_64
 ```
 
-Antes de escrever código em linguagem de montagem, considere o progama minimalista abaixo escrito em linguagem C.
+Verifica-se portanto que, enquanto esse documento é escrito, está sendo utilizado o sistema operacional Linux, com Kernel na versão `5.10.92-1` da distribuição Debian em uma máquina com arquitetura `x86_64`.
+Essa informação é relevante, dentre outros motivos, para identificar os requisitos do código objeto que deve ser gerado para ser inserido em programas que executam nessa arquitetura.
+Porém, antes de escrever código em linguagem de montagem, considere o seguinte progama minimalista escrito em linguagem C.
 
 ```c
-int main(void)
+#include <stdlib.h>
+
+void main(void)
 {
-    return 0;
+    exit(0);
 }
 ```
 
+Em termos gerais, esse programa apenas inicia a função `main()` e termina sua execução em seguida com uma chamada de sistema a função `exit()` passando como parâmetro o valor 0 (zero).
 No arquivo `/usr/include/unistd.h`.
 
 ```c
