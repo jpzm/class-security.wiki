@@ -16,7 +16,7 @@ isso pode implicar em acesso superusuário não autorizado.
 > **NOTA** - É possível verificar que programas possuem acesso
 > de superusuário com o seguinte comando.
 >```console
->$ find /usr -user root -perm -4000 -exec ls -ldb {} \;
+>terminal$ find /usr -user root -perm -4000 -exec ls -ldb {} \;
 >```
 
 Nesse documento, é apresentada de forma detalhada a reprodução de um o processo
@@ -61,7 +61,7 @@ Normalmente, basta utilizar o compilador (nesse caso, o `gcc`) como descrito
 abaixo.
 
 ```console
-$ gcc example.c -o example
+terminal$ gcc example.c -o example
 ```
 
 Em alguns casos, é necessário adicionar algumas opções ao processo de
@@ -92,7 +92,7 @@ Após isso, o conteúdo em `buffer` é apresentado no terminal pela função
 `printf()`.
 
 ```console
-$ ./example my-content-by-argument
+terminal$ ./example my-content-by-argument
 my-content-by-argument
 ```
 
@@ -110,7 +110,7 @@ Abaixo é demonstrado como utilizar o `python` para criar uma *string* de
 composta por letras `A` de tamanho 70.
 
 ```console
-$ ./example $(python -c "print('A' * 70)")
+terminal$ ./example $(python -c "print('A' * 70)")
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 ```
 
@@ -122,10 +122,10 @@ Esse valor deve ser aumentado até que apareca menssagem de falha de
 segmentação.
 
 ```console
-$ ./example $(python -c "print('A' * 519)")
+terminal$ ./example $(python -c "print('A' * 519)")
 [...]
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-$ ./example $(python -c "print('A' * 520)")
+terminal$ ./example $(python -c "print('A' * 520)")
 [...]
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 Segmentation fault
@@ -142,7 +142,7 @@ A seguir, o *debugger* `gdb` é utilizado para carregar o código objeto
 *copyright*.
 
 ```gdb
-$ gdb --quiet example
+terminal$ gdb --quiet example
 Reading symbols from example...
 (No debugging symbols found in example)
 (gdb) 
@@ -291,7 +291,7 @@ Para prosseguir nesse estudo, é necessário conhecer a arquitetura e o sistema 
 Isso pode ser feito com a ajuda do comando `uname -svm`.
 
 ```console
-$ uname -svm
+terminal$ uname -svm
 Linux #1 SMP Debian 5.10.92-1 (2022-01-18) x86_64
 ```
 
@@ -357,8 +357,8 @@ Além das instruções descritas para realizar a chamada de sistema, tem-se nas 
 Para transformar o programa em linaguem de montagem acima em código objeto executável, é possível utitilizar o *assembler* `nasm` e o *linker* `ld`.
 
 ```console
-$ nasm -f elf64 minimal.asm
-$ ld minimal.o -o minimal
+terminal$ nasm -f elf64 minimal.asm
+terminal$ ld minimal.o -o minimal
 ```
 
 A opção `-f elf64` do comando `nasm` indica o formato de código objeto que deve ser gerado pelo `nasm`.
@@ -367,8 +367,8 @@ O programa `nasm` utiliza a descrição em linguagem de montagem `minimal.asm` p
 Após isso, o programa `ld` processa o código objeto `minimal.o` para criar o arquivo executável `minimal` (nome indicado pela opção `-o`).
 
 ```console
-$ ./minimal
-$ echo $?
+terminal$ ./minimal
+terminal$ echo $?
 0
 ```
 
@@ -408,11 +408,8 @@ _start: mov rax, 59            ; rax <- execve syscall number
 ```
 
 ```console
-$ nasm -f elf64 shell.asm
-```
-
-```console
-$ ld shell.o -o shell
+terminal$ nasm -f elf64 shell.asm
+terminal$ ld shell.o -o shell
 ```
 
 
