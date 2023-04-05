@@ -305,6 +305,34 @@ void main(void)
 ```
 
 Em termos gerais, esse programa apenas inicia a função `main()` e termina sua execução em seguida com uma chamada de sistema a função `exit()` passando como parâmetro o valor 0 (zero).
+Um programa que simplismente termina de forma correta é um ponto de partida razoável para entender como o programa em questão se comunica com o sistema operacional.
+Para que possamos escrever um programa equivalente em linguagem de montagem, é necessário compreender que a comunicação com o sistema operacional se dá por meio de passagem de parâmetros por registradores e uma posterior chamada de sistema.
+No exemplo minimalísta em C, a função `exit()` é equivalente a chamada de sistema `exit`.
+Cada função de chamada de sistema possui um número associado, definido pelo sistema operacional, que é utilizado para informá-lo por meio de um registrador.
+No caso da arquitetura em questão, esse registrador é o `rax`.
+Dessa forma, para que o sistema operacional execute a chamada `exit`, é necessário descobrir o valor associado à ela.
+Na máquina utilizada nesse experimento, essa informação encontra-se no arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
+
+```c
+[...]
+#define __NR_exit 60
+[...]
+```
+
+Portanto, para que o sistema operacional execute a chamada `exit`, é necessário antes colocar no registrador `rax` o valor `60`.
+Isso pode ser feito com a instrução `mov`: `mov rax, 60`.
+Em seguida, é necessário informar o parâmetro *status* `0` da função `exit`.
+Isso deve ser feito por meio do registrador `rdi`: `mov rdi, 0`.
+A seguir, é apresentado o programa equivalente em linguagem de montagem para a arquitetura Intel `x86_64`.
+
+```nasm
+        global _start          ; ponteiro de entrada padrao
+        section .text          ; segmento de texto
+_start: mov rax, 60            ; rax <- exit syscall number
+        mov rdi, 0             ; exit 1o parametro (0)
+        syscall                ; chamada de sistema
+```
+
 No arquivo `/usr/include/unistd.h`.
 
 ```c
