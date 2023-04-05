@@ -313,7 +313,7 @@ Para que possamos escrever um programa equivalente em linguagem de montagem, é 
 No exemplo minimalísta em C, a função `exit()` é responsável, dentre outras coisas, por utilizar a chamada de sistema `exit`.
 Utilizando o comando `man 2 exit`, é possível verificar a seguinte sinopse da chamada de sistema.
 
-```
+```c
 SYNOPSIS
        #include <unistd.h>
 
@@ -347,6 +347,15 @@ _start: mov rax, 60            ; rax <- exit syscall number
         mov rdi, 0             ; exit 1o parametro (0)
         syscall                ; chamada de sistema
 ```
+
+Para transformar o programa em linaguem de montagem acima em código objeto executável, é possível utitilizar o *assembler* `nasm` e o *linker* `ld`.
+
+```console
+$ nasm -f elf64 minimal.asm
+$ ld minimal.o -o minimal
+```
+
+## Shellcode
 
 No arquivo `/usr/include/unistd.h`.
 
