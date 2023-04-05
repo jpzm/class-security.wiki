@@ -80,7 +80,8 @@ $ gcc -fno-stack-protector -z execstack example.c -o example
 
 > **NOTA** - A opção de proteção da pilha (`-fstack-protector`) foi introduzida
 > no GCC 4.1 em 2005 como uma forma de dificultar a exploração de
-> *buffer overflow*.
+> *buffer overflow*
+> ([ver mais](https://en.wikipedia.org/wiki/Buffer_overflow_protection)).
 
 ## Limites
 
