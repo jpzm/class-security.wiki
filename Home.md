@@ -280,6 +280,26 @@ Com a saída de texto do programa `'access granted!'`, confirma-se que a funçã
 
 # Code Injection
 
+A utilização de *buffer overflow* para substituir o endereço no registrador de ponteiro de instrução pode ser utilizado para executar um trecho de código específico dentro da memória do programa.
+Considerando o caso em que o código objeto que deseja ser executado não faça parte do programa em que a falha está sendo explorada, é necessário criar esse trecho de código e inseri-lo dentro da memória do programa.
+Para entender como isso é possível, escrever códigos em linguagem de montagem é um exercício fundamental para entender como um programa se comunica com o sistema operacional.
+Para prosseguir nesse estudo, é necessário conhecer a arquitetura e o sistema opereracional utilizado no experimento.
+Isso pode ser feito com a ajuda do comando `uname -svm`.
+
+```console
+$ uname -svm
+Linux #1 SMP Debian 5.10.92-1 (2022-01-18) x86_64
+```
+
+Antes de escrever código em linguagem de montagem, considere o progama minimalista abaixo escrito em linguagem C.
+
+```c
+int main(void)
+{
+    return 0;
+}
+```
+
 No arquivo `/usr/include/unistd.h`.
 
 ```c
@@ -288,11 +308,6 @@ No arquivo `/usr/include/unistd.h`.
 #define	STDOUT_FILENO	1	/* Standard output.  */
 #define	STDERR_FILENO	2	/* Standard error output.  */
 [...]
-```
-
-```console
-$ uname -m
-x86_64
 ```
 
 No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
