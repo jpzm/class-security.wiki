@@ -377,25 +377,10 @@ Como esperado, a execução do programa inicia e termina com sucesso.
 
 ## Shellcode
 
-No arquivo `/usr/include/unistd.h`.
-
-```c
-[...]
-#define	STDIN_FILENO	0	/* Standard input.  */
-#define	STDOUT_FILENO	1	/* Standard output.  */
-#define	STDERR_FILENO	2	/* Standard error output.  */
-[...]
-```
-
 No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
 
 
 ```c
-[...]
-#define __NR_read 0
-#define __NR_write 1
-#define __NR_open 2
-#define __NR_close 3
 [...]
 #define __NR_execve 59
 #define __NR_exit 60
@@ -404,23 +389,6 @@ No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
 ```
 
 
-
-```nasm
-        global _start          ; ponteiro de entrada padrao
-
-        section .data          ; segmento de dados
-msg:    db "success!", 0x0a    ; mensagem + '\n'
-
-        section .text          ; segmento de texto
-_start: mov rax, 1             ; rax <- write syscall number 
-        mov rdi, 1             ; write 1o parametro (stdout)
-        mov rsi, msg           ; write 2o parametro (string)
-        mov rdx, 9             ; write 3o parametro (length)
-        syscall                ; chamada de sistema
-        mov rax, 60            ; rax <- exit syscall number
-        mov rdi, 0             ; exit 1o parametro (0)
-        syscall                ; chamada de sistema
-```
 
 ```nasm
         global _start          ; ponteiro de entrada padrao
@@ -440,22 +408,14 @@ _start: mov rax, 59            ; rax <- execve syscall number
 ```
 
 ```console
-$ nasm -f elf64 example.asm
+$ nasm -f elf64 shell.asm
 ```
 
 ```console
-$ ld example.o -o example
+$ ld shell.o -o shell
 ```
 
-```console
-$ ./example
-sucess!
-```
 
-```console
-$ echo $?
-0
-```
 
 ```gdb
 (gdb) x/32x ($rsp - 550)
