@@ -342,6 +342,7 @@ A seguir, é apresentado o programa equivalente em linguagem de montagem para a 
 
 ```nasm
         global _start          ; ponteiro de entrada padrao
+
         section .text          ; segmento de texto
 _start: mov rax, 60            ; rax <- exit syscall number
         mov rdi, 0             ; exit 1o parametro (0)
@@ -392,6 +393,9 @@ No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
 ```nasm
         global _start          ; ponteiro de entrada padrao
 
+        section .data          ; segmento de dados
+msg:    db "success!", 0x0a    ; mensagem + '\n'
+
         section .text          ; segmento de texto
 _start: mov rax, 1             ; rax <- write syscall number 
         mov rdi, 1             ; write 1o parametro (stdout)
@@ -401,13 +405,24 @@ _start: mov rax, 1             ; rax <- write syscall number
         mov rax, 60            ; rax <- exit syscall number
         mov rdi, 0             ; exit 1o parametro (0)
         syscall                ; chamada de sistema
-
-        section .data          ; segmento de dados
-msg:    db "success!", 0x0a    ; mensagem + '\n'
-
 ```
 
+```nasm
+        global _start          ; ponteiro de entrada padrao
 
+        section .data          ; segmento de dados
+cmd:    db "/bin/sh", 0        ; path + '\0'
+
+        section .text          ; segmento de texto
+_start: mov rax, 59            ; rax <- execve syscall number 
+        mov rdi, cmd           ; write 1o parametro (path)
+        mov rsi, 0             ; write 2o parametro (argv)
+        mov rdx, 0             ; write 3o parametro (envp)
+        syscall                ; chamada de sistema
+        mov rax, 60            ; rax <- exit syscall number
+        mov rdi, 0             ; exit 1o parametro (0)
+        syscall                ; chamada de sistema
+```
 
 ```console
 $ nasm -f elf64 example.asm
