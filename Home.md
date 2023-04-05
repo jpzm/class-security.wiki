@@ -414,6 +414,22 @@ terminal$ ld shell.o -o shell
 
 
 
+```console
+terminal$ ps
+    PID TTY          TIME CMD
+   2667 pts/0    00:00:00 bash
+  10535 pts/0    00:00:00 ps
+terminal$ ./shell 
+$ ps      
+    PID TTY          TIME CMD
+   2667 pts/0    00:00:00 bash
+  10537 pts/0    00:00:00 sh
+  10538 pts/0    00:00:00 ps
+$ exit
+terminal$
+```
+
+
 ```gdb
 (gdb) x/32x ($rsp - 550)
 0x7fffffffdd0a:	0x55555555	0xe0180000	0x7fffffff	0x75f60000
