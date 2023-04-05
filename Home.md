@@ -283,6 +283,9 @@ Com a saída de texto do programa `'access granted!'`, confirma-se que a funçã
 A utilização de *buffer overflow* para substituir o endereço no registrador de ponteiro de instrução pode ser utilizado para executar um trecho de código específico dentro da memória do programa.
 Considerando o caso em que o código objeto que deseja ser executado não faça parte do programa em que a falha está sendo explorada, é necessário criar esse trecho de código e inseri-lo dentro da memória do programa.
 Para entender como isso é possível, escrever códigos em linguagem de montagem é um exercício fundamental para entender como um programa se comunica com o sistema operacional.
+
+## Básico
+
 Para prosseguir nesse estudo, é necessário conhecer a arquitetura e o sistema opereracional utilizado no experimento.
 Isso pode ser feito com a ajuda do comando `uname -svm`.
 
@@ -307,10 +310,20 @@ void main(void)
 Em termos gerais, esse programa apenas inicia a função `main()` e termina sua execução em seguida com uma chamada de sistema a função `exit()` passando como parâmetro o valor 0 (zero).
 Um programa que simplismente termina de forma correta é um ponto de partida razoável para entender como o programa em questão se comunica com o sistema operacional.
 Para que possamos escrever um programa equivalente em linguagem de montagem, é necessário compreender que a comunicação com o sistema operacional se dá por meio de passagem de parâmetros por registradores e uma posterior chamada de sistema.
-No exemplo minimalísta em C, a função `exit()` é equivalente a chamada de sistema `exit`.
+No exemplo minimalísta em C, a função `exit()` é responsável, dentre outras coisas, por utilizar a chamada de sistema `exit`.
+Utilizando o comando `man 2 exit`, é possível verificar a seguinte sinopse da chamada de sistema.
+
+```
+SYNOPSIS
+       #include <unistd.h>
+
+       void _exit(int status);
+```
+
 Cada função de chamada de sistema possui um número associado, definido pelo sistema operacional, que é utilizado para informá-lo por meio de um registrador.
 No caso da arquitetura em questão, esse registrador é o `rax`.
 Dessa forma, para que o sistema operacional execute a chamada `exit`, é necessário descobrir o valor associado à ela.
+Como descrito no trecho do manual acima, essa informação pode ser encontrado no arquivo `unistd.h`.
 Na máquina utilizada nesse experimento, essa informação encontra-se no arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
 
 ```c
