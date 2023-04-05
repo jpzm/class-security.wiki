@@ -15,7 +15,7 @@ isso pode implicar em acesso superusuário não autorizado.
 
 > **NOTA** - É possível verificar que programas possuem acesso
 > de superusuário com o seguinte comando.
->```console
+>```
 >terminal$ find /usr -user root -perm -4000 -exec ls -ldb {} \;
 >```
 
@@ -60,7 +60,7 @@ O próximo passo é gerar o código objeto do programa.
 Normalmente, basta utilizar o compilador (nesse caso, o `gcc`) como descrito
 abaixo.
 
-```console
+```
 terminal$ gcc example.c -o example
 ```
 
@@ -74,7 +74,7 @@ extra do compilador para *buffer overflow*) e `-z execstack` para que o `gcc`
 repasse para o *linker* `ld` a opção `execstack` (para definir que o código
 objeto gerado possua um *stack* executável).
 
-```console
+```
 $ gcc -fno-stack-protector -z execstack example.c -o example
 ```
 
@@ -91,7 +91,7 @@ associada à variável `buffer`.
 Após isso, o conteúdo em `buffer` é apresentado no terminal pela função
 `printf()`.
 
-```console
+```
 terminal$ ./example my-content-by-argument
 my-content-by-argument
 ```
@@ -109,7 +109,7 @@ seja alterado.
 Abaixo é demonstrado como utilizar o `python` para criar uma *string* de
 composta por letras `A` de tamanho 70.
 
-```console
+```
 terminal$ ./example $(python -c "print('A' * 70)")
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 ```
@@ -121,7 +121,7 @@ inicial maior que 512.
 Esse valor deve ser aumentado até que apareca menssagem de falha de
 segmentação.
 
-```console
+```
 terminal$ ./example $(python -c "print('A' * 519)")
 [...]
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -290,7 +290,7 @@ Para entender como isso é possível, escrever códigos em linguagem de montagem
 Para prosseguir nesse estudo, é necessário conhecer a arquitetura e o sistema opereracional utilizado no experimento.
 Isso pode ser feito com a ajuda do comando `uname -svm`.
 
-```console
+```
 terminal$ uname -svm
 Linux #1 SMP Debian 5.10.92-1 (2022-01-18) x86_64
 ```
@@ -356,7 +356,7 @@ Além das instruções descritas para realizar a chamada de sistema, tem-se nas 
 
 Para transformar o programa em linaguem de montagem acima em código objeto executável, é possível utitilizar o *assembler* `nasm` e o *linker* `ld`.
 
-```console
+```
 terminal$ nasm -f elf64 minimal.asm
 terminal$ ld minimal.o -o minimal
 ```
@@ -366,7 +366,7 @@ Nesse experimeto, o tipo deve ser ELF64, uma vez que a arquitetura da máquina �
 O programa `nasm` utiliza a descrição em linguagem de montagem `minimal.asm` para criar o código objeto `minimal.o` no formato ELF64.
 Após isso, o programa `ld` processa o código objeto `minimal.o` para criar o arquivo executável `minimal` (nome indicado pela opção `-o`).
 
-```console
+```
 terminal$ ./minimal
 terminal$ echo $?
 0
@@ -407,14 +407,14 @@ _start: mov rax, 59            ; rax <- execve syscall number
         syscall                ; chamada de sistema
 ```
 
-```console
+```
 terminal$ nasm -f elf64 shell.asm
 terminal$ ld shell.o -o shell
 ```
 
 
 
-```console
+```
 terminal$ ps
     PID TTY          TIME CMD
    2667 pts/0    00:00:00 bash
