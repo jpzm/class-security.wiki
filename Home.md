@@ -372,7 +372,7 @@ $ echo $?
 ```
 
 Como esperado, a execução do programa inicia e termina com sucesso.
-É possível verificar o valor de retorno da chamada de sistema `exit(0)` imprimindo com o comando `echo` o conteúdo da variável de ambiente `$?`, que guarda o falor de retorno do último programa executado.
+É possível verificar o valor do parâmetro da chamada de sistema `exit(0)` imprimindo com o comando `echo` o conteúdo da variável de ambiente `$?`, que guarda o falor de retorno do último programa executado.
 
 ## Shellcode
 
