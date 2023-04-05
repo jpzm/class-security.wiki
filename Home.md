@@ -320,9 +320,11 @@ Na máquina utilizada nesse experimento, essa informação encontra-se no arquiv
 ```
 
 Portanto, para que o sistema operacional execute a chamada `exit`, é necessário antes colocar no registrador `rax` o valor `60`.
-Isso pode ser feito com a instrução `mov`: `mov rax, 60`.
+Isso pode ser feito com o operador `mov`, resultando na instrução: `mov rax, 60`.
 Em seguida, é necessário informar o parâmetro *status* `0` da função `exit`.
-Isso deve ser feito por meio do registrador `rdi`: `mov rdi, 0`.
+Isso deve ser feito por meio do registrador `rdi`.
+Utilizando novamente o operador `mov`, tem-se a instrução : `mov rdi, 0`.
+Após essas duas instruções, é possível realizar a chamada de sistema `exit` utilizando a chamada `syscall`.
 A seguir, é apresentado o programa equivalente em linguagem de montagem para a arquitetura Intel `x86_64`.
 
 ```nasm
