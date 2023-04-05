@@ -352,7 +352,7 @@ _start: mov rax, 60            ; rax <- exit syscall number
 
 Além das instruções descritas para realizar a chamada de sistema, tem-se nas duas primeiras linhas: (1) o uso da diretiva `global` e do rótulo `_start` para indicar ao *linker* o endereço de memória que deve ser executado no início do programa; e (2) o uso da diretiva `section` para indicar o começo do segmento de texto `.text` do programa.
 
-> **NOTA** - No contexto de programação em linguagem de montagem, tem-se que o programa pode ser dividio em até 3 principais segmentos: `.text`, `.data` e `.bss`. O primeiro é para o código em si, o segundo para dados inicialiados e o terceiro para dados não inicializados ([ver mais](https://en.wikipedia.org/wiki/Code_segment)).
+> **NOTA** - No contexto de programação em linguagem de montagem, tem-se que o programa pode ser dividio em até 3 segmentos principais: `.text`, `.data` e `.bss`. O primeiro é para o código em si, o segundo para dados inicializados e o terceiro para dados não inicializados ([ver mais](https://en.wikipedia.org/wiki/Code_segment)).
 
 Para transformar o programa em linaguem de montagem acima em código objeto executável, é possível utitilizar o *assembler* `nasm` e o *linker* `ld`.
 
