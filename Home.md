@@ -363,7 +363,7 @@ $ ld minimal.o -o minimal
 A opção `-f elf64` do comando `nasm` indica o formato de código objeto que deve ser gerado pelo `nasm`.
 Nesse experimeto, o tipo deve ser ELF64, uma vez que a arquitetura da máquina é `x86_64`.
 O programa `nasm` utiliza a descrição em linguagem de montagem `minimal.asm` para criar o código objeto `minimal.o` no formato ELF64.
-Após isso, o comando `ld` processa o código objeto `minimal.o` a fim de torná-lo um arquivo executável para a máquina.
+Após isso, o programa `ld` processa o código objeto `minimal.o` para criar o arquivo executável `minimal` (nome indicado pela opção `-o`).
 
 ## Shellcode
 
