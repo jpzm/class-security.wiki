@@ -375,7 +375,7 @@ terminal$ echo $?
 Como esperado, a execução do programa inicia e termina com sucesso.
 É possível verificar o valor do parâmetro da chamada de sistema `exit(0)` imprimindo com o comando `echo` o conteúdo da variável de ambiente `$?`, que guarda o falor de retorno do último programa executado.
 
-> **NOTA** - Como exercício pode-se verificar que ao alterar a instrução `mov rdi, 0` para, por exemplo, `mov rdi, 1` o valor de retorno da verificado pelo comando `echo $?` passa a ser `1`.
+> **NOTA** - Como exercício, pode-se verificar que ao alterar a instrução `mov rdi, 0` para, por exemplo, `mov rdi, 1` o valor de retorno verificado pelo comando `echo $?` passa a ser `1`.
 
 ## Shellcode
 
