@@ -16,7 +16,7 @@ isso pode implicar em acesso superusuário não autorizado.
 > **NOTA** - É possível verificar que programas possuem acesso
 > de superusuário com o seguinte comando.
 >```
->terminal$ find /usr -user root -perm -4000 -exec ls -ldb {} \;
+>term@sec$ find /usr -user root -perm -4000 -exec ls -ldb {} \;
 >```
 
 Nesse documento, é apresentada de forma detalhada a reprodução de um o processo
@@ -61,7 +61,7 @@ Normalmente, basta utilizar o compilador (nesse caso, o `gcc`) como descrito
 abaixo.
 
 ```
-terminal$ gcc example.c -o example
+term@sec$ gcc example.c -o example
 ```
 
 Em alguns casos, é necessário adicionar algumas opções ao processo de
@@ -75,7 +75,7 @@ repasse para o *linker* `ld` a opção `execstack` (para definir que o código
 objeto gerado possua um *stack* executável).
 
 ```
-terminal$ gcc -fno-stack-protector -z execstack example.c -o example
+term@sec$ gcc -fno-stack-protector -z execstack example.c -o example
 ```
 
 > **NOTA** - A opção de proteção da pilha (`-fstack-protector`) foi introduzida
@@ -92,7 +92,7 @@ Após isso, o conteúdo em `buffer` é apresentado no terminal pela função
 `printf()`.
 
 ```
-terminal$ ./example my-content-by-argument
+term@sec$ ./example my-content-by-argument
 my-content-by-argument
 ```
 
@@ -110,7 +110,7 @@ Abaixo é demonstrado como utilizar o `python` para criar uma *string* de
 composta por letras `A` de tamanho 70.
 
 ```
-terminal$ ./example $(python -c "print('A' * 70)")
+term@sec$ ./example $(python -c "print('A' * 70)")
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 ```
 
@@ -122,10 +122,10 @@ Esse valor deve ser aumentado até que apareca menssagem de falha de
 segmentação.
 
 ```
-terminal$ ./example $(python -c "print('A' * 519)")
+term@sec$ ./example $(python -c "print('A' * 519)")
 [...]
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-terminal$ ./example $(python -c "print('A' * 520)")
+term@sec$ ./example $(python -c "print('A' * 520)")
 [...]
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 Segmentation fault
@@ -142,7 +142,7 @@ A seguir, o *debugger* `gdb` é utilizado para carregar o código objeto
 *copyright*.
 
 ```
-terminal$ gdb --quiet example
+term@sec$ gdb --quiet example
 Reading symbols from example...
 (No debugging symbols found in example)
 (gdb) 
@@ -298,7 +298,7 @@ opereracional utilizado no experimento.
 Isso pode ser feito com a ajuda do comando `uname -svm`.
 
 ```
-terminal$ uname -svm
+term@sec$ uname -svm
 Linux #1 SMP Debian 5.10.92-1 (2022-01-18) x86_64
 ```
 
@@ -396,8 +396,8 @@ Para transformar o programa em linaguem de montagem acima em código objeto
 executável, é possível utitilizar o *assembler* `nasm` e o *linker* `ld`.
 
 ```
-terminal$ nasm -f elf64 minimal.asm
-terminal$ ld minimal.o -o minimal
+term@sec$ nasm -f elf64 minimal.asm
+term@sec$ ld minimal.o -o minimal
 ```
 
 A opção `-f elf64` do comando `nasm` indica o formato de código objeto que deve
@@ -410,8 +410,8 @@ Após isso, o programa `ld` processa o código objeto `minimal.o` para criar o
 arquivo executável `minimal` (nome indicado pela opção `-o`).
 
 ```
-terminal$ ./minimal
-terminal$ echo $?
+term@sec$ ./minimal
+term@sec$ echo $?
 0
 ```
 
@@ -467,18 +467,18 @@ _start: mov rax, 59            ; rax <- execve syscall number
 Utilizando o *assembler* `nasm` e o *linker* `ld`.
 
 ```
-terminal$ nasm -f elf64 shell.asm
-terminal$ ld shell.o -o shell
+term@sec$ nasm -f elf64 shell.asm
+term@sec$ ld shell.o -o shell
 ```
 
 Verificando a criação de uma novo processo `sh`.
 
 ```console
-terminal@security$ ps
+term@sec$ ps
     PID TTY          TIME CMD
    2667 pts/0    00:00:00 bash
   10535 pts/0    00:00:00 ps
-terminal@security$ ./shell 
+term@sec$ ./shell 
 $ ps      
     PID TTY          TIME CMD
    2667 pts/0    00:00:00 bash
@@ -488,7 +488,7 @@ $
 ```
 
 ```console
-terminal@security$ objdump -D shell
+term@sec$ objdump -D shell
 
 shell:     file format elf64-x86-64
 
@@ -557,7 +557,7 @@ _start:
 
 
 ```console
-terminal@security$ objdump -D shell-dc
+term@sec$ objdump -D shell-dc
 
 shell-dc:     file format elf64-x86-64
 
@@ -583,9 +583,10 @@ Disassembly of section .text:
 Utilizando o programa utilitário [`extract.awk`](https://github.com/jpzm/class-security/blob/main/util/extract.awk).
 
 ```
-terminal$ objdump -d shell | ./extract.awk
-\x48\x31\xc0\x50\x68\x2f\x2f\x62\x69\xc7\x44\x24\x04\x6e\x2f\x73\x68\xb0\x3b\x48\x89\xe7\x48\x31\xf6\x48\x31\xd2\x0f\x05\xb0\x3c\x48\x31\xff\x0f\x05
-terminal$
+term@sec$ objdump -d shell | ./extract.awk
+\x48\x31\xc0\x50\x68\x2f\x2f\x62\x69\xc7\x44\x24\x04\x6e\x2f\x73\x68\xb0\x3b
+\x48\x89\xe7\x48\x31\xf6\x48\x31\xd2\x0f\x05\xb0\x3c\x48\x31\xff\x0f\x05
+term@sec$
 ```
 
 ```gdb
