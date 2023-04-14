@@ -565,7 +565,7 @@ _start:
         syscall                     ; chamada de sistema
 ```
 
-
+Verificando novamente a saída do `objdump`.
 
 ```console
 term@sec$ objdump -D shell-dc
@@ -591,7 +591,8 @@ Disassembly of section .text:
   401023:	0f 05                	syscall 
 ```
 
-Utilizando o programa utilitário [`extract.awk`](https://github.com/jpzm/class-security/blob/main/util/extract.awk).
+Utilizando o programa utilitário `extract.awk` presente no repositório
+[class-security](https://github.com/jpzm/class-security/).
 
 ```console
 term@sec$ objdump -d shell | ./extract.awk
