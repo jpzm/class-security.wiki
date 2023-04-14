@@ -437,6 +437,13 @@ No arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
 
 ```
 
+```c
+SYNOPSIS
+       #include <unistd.h>
+
+       int execve(const char *pathname, char *const argv[],
+                  char *const envp[]);
+```
 
 
 ```nasm
