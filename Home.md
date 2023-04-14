@@ -75,7 +75,7 @@ repasse para o *linker* `ld` a opção `execstack` (para definir que o código
 objeto gerado possua um *stack* executável).
 
 ```
-$ gcc -fno-stack-protector -z execstack example.c -o example
+terminal$ gcc -fno-stack-protector -z execstack example.c -o example
 ```
 
 > **NOTA** - A opção de proteção da pilha (`-fstack-protector`) foi introduzida
@@ -141,7 +141,7 @@ A seguir, o *debugger* `gdb` é utilizado para carregar o código objeto
 `example` com a opção `--quiet` para suprimir mensagens introdutórias e de
 *copyright*.
 
-```gdb
+```
 terminal$ gdb --quiet example
 Reading symbols from example...
 (No debugging symbols found in example)
@@ -281,13 +281,20 @@ Com a saída de texto do programa `'access granted!'`, confirma-se que a funçã
 
 # Code Injection
 
-A utilização de *buffer overflow* para substituir o endereço no registrador de ponteiro de instrução pode ser utilizado para executar um trecho de código específico dentro da memória do programa.
-Considerando o caso em que o código objeto que deseja ser executado não faça parte do programa em que a falha está sendo explorada, é necessário criar esse trecho de código e inseri-lo dentro da memória do programa.
-Para entender como isso é possível, escrever códigos em linguagem de montagem é um exercício fundamental para entender como um programa se comunica com o sistema operacional.
+A utilização de *buffer overflow* para substituir o endereço no registrador de
+ponteiro de instrução pode ser utilizado para executar um trecho de código
+específico dentro da memória do programa.
+Considerando o caso em que o código objeto que deseja ser executado não faça
+parte do programa em que a falha está sendo explorada, é necessário criar esse
+trecho de código e inseri-lo dentro da memória do programa.
+Para entender como isso é possível, escrever códigos em linguagem de montagem é
+um exercício fundamental para entender como um programa se comunica com o
+sistema operacional.
 
 ## Básico
 
-Para prosseguir nesse estudo, é necessário conhecer a arquitetura e o sistema opereracional utilizado no experimento.
+Para prosseguir nesse estudo, é necessário conhecer a arquitetura e o sistema
+opereracional utilizado no experimento.
 Isso pode ser feito com a ajuda do comando `uname -svm`.
 
 ```
@@ -295,9 +302,14 @@ terminal$ uname -svm
 Linux #1 SMP Debian 5.10.92-1 (2022-01-18) x86_64
 ```
 
-Verifica-se portanto que, enquanto esse documento é escrito, está sendo utilizado o sistema operacional Linux, com Kernel na versão `5.10.92-1` da distribuição Debian em uma máquina com arquitetura `x86_64`.
-Essa informação é relevante, dentre outros motivos, para identificar os requisitos do código objeto que deve ser gerado para ser inserido em programas que executam nessa arquitetura.
-Porém, antes de escrever código em linguagem de montagem, considere o seguinte progama minimalista escrito em linguagem C.
+Verifica-se portanto que, enquanto esse documento é escrito, está sendo
+utilizado o sistema operacional Linux, com Kernel na versão `5.10.92-1` da
+distribuição Debian em uma máquina com arquitetura `x86_64`.
+Essa informação é relevante, dentre outros motivos, para identificar os
+requisitos do código objeto que deve ser gerado para ser inserido em programas
+que executam nessa arquitetura.
+Porém, antes de escrever código em linguagem de montagem, considere o seguinte
+progama minimalista escrito em linguagem C.
 
 ```c
 #include <stdlib.h>
@@ -308,11 +320,20 @@ void main(void)
 }
 ```
 
-Em termos gerais, esse programa apenas inicia a função `main()` e termina sua execução em seguida com uma chamada de sistema a função `exit()` passando como parâmetro o valor 0 (zero).
-Um programa que simplismente termina de forma correta é um ponto de partida razoável para entender como o programa em questão se comunica com o sistema operacional.
-Para que possamos escrever um programa equivalente em linguagem de montagem, é necessário compreender que a comunicação com o sistema operacional se dá por meio de passagem de parâmetros por registradores e uma posterior chamada de sistema.
-No exemplo minimalísta em C, a função `exit()` é responsável, dentre outras coisas, por utilizar a chamada de sistema `exit`.
-Utilizando o comando `man 2 exit`, é possível verificar a seguinte sinopse da chamada de sistema.
+Em termos gerais, esse programa apenas inicia a função `main()` e termina sua
+execução em seguida com uma chamada de sistema a função `exit()` passando como
+parâmetro o valor 0 (zero).
+Um programa que simplismente termina de forma correta é um ponto de partida
+razoável para entender como o programa em questão se comunica com o sistema
+operacional.
+Para que possamos escrever um programa equivalente em linguagem de montagem, é
+necessário compreender que a comunicação com o sistema operacional se dá por
+meio de passagem de parâmetros por registradores e uma posterior chamada de
+sistema.
+No exemplo minimalísta em C, a função `exit()` é responsável, dentre outras
+coisas, por utilizar a chamada de sistema `exit`.
+Utilizando o comando `man 2 exit`, é possível verificar a seguinte sinopse da
+chamada de sistema.
 
 ```c
 SYNOPSIS
@@ -321,11 +342,16 @@ SYNOPSIS
        void _exit(int status);
 ```
 
-Cada função de chamada de sistema possui um número associado, definido pelo sistema operacional, que é utilizado para informá-lo por meio de um registrador.
+Cada função de chamada de sistema possui um número associado, definido pelo
+sistema operacional, que é utilizado para informá-lo por meio de um
+registrador.
 No caso da arquitetura em questão, esse registrador é o `rax`.
-Dessa forma, para que o sistema operacional execute a chamada `exit`, é necessário descobrir o valor associado à ela.
-Como descrito no trecho do manual acima, essa informação pode ser encontrado no arquivo `unistd.h`.
-Na máquina utilizada nesse experimento, essa informação encontra-se no arquivo `/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
+Dessa forma, para que o sistema operacional execute a chamada `exit`, é
+necessário descobrir o valor associado à ela.
+Como descrito no trecho do manual acima, essa informação pode ser encontrado no
+arquivo `unistd.h`.
+Na máquina utilizada nesse experimento, essa informação encontra-se no arquivo
+`/usr/include/x86_64-linux-gnu/asm/unistd_64.h`.
 
 ```c
 [...]
@@ -333,13 +359,17 @@ Na máquina utilizada nesse experimento, essa informação encontra-se no arquiv
 [...]
 ```
 
-Portanto, para que o sistema operacional execute a chamada `exit`, é necessário antes colocar no registrador `rax` o valor `60`.
-Isso pode ser feito com o operador `mov`, resultando na instrução: `mov rax, 60`.
+Portanto, para que o sistema operacional execute a chamada `exit`, é necessário
+antes colocar no registrador `rax` o valor `60`.
+Isso pode ser feito com o operador `mov`, resultando na instrução:
+`mov rax, 60`.
 Em seguida, é necessário informar o parâmetro *status* `0` da função `exit`.
 Isso deve ser feito por meio do registrador `rdi`.
 Utilizando novamente o operador `mov`, tem-se a instrução : `mov rdi, 0`.
-Após essas duas instruções, é possível realizar a chamada de sistema `exit` utilizando a chamada `syscall`.
-A seguir, é apresentado o programa equivalente em linguagem de montagem para a arquitetura Intel `x86_64`.
+Após essas duas instruções, é possível realizar a chamada de sistema `exit`
+utilizando a chamada `syscall`.
+A seguir, é apresentado o programa equivalente em linguagem de montagem para a
+arquitetura Intel `x86_64`.
 
 ```nasm
         global _start          ; ponteiro de entrada padrao
@@ -350,21 +380,34 @@ _start: mov rax, 60            ; rax <- exit syscall number
         syscall                ; chamada de sistema
 ```
 
-Além das instruções descritas para realizar a chamada de sistema, tem-se nas duas primeiras linhas: (1) o uso da diretiva `global` e do rótulo `_start` para indicar ao *linker* o endereço de memória que deve ser executado no início do programa; e (2) o uso da diretiva `section` para indicar o começo do segmento de texto `.text` do programa.
+Além das instruções descritas para realizar a chamada de sistema, tem-se nas
+duas primeiras linhas: (1) o uso da diretiva `global` e do rótulo `_start` para
+indicar ao *linker* o endereço de memória que deve ser executado no início do
+programa; e (2) o uso da diretiva `section` para indicar o começo do segmento
+de texto `.text` do programa.
 
-> **NOTA** - No contexto de programação em linguagem de montagem, tem-se que o programa pode ser dividio em até 3 segmentos principais: `.text`, `.data` e `.bss`. O primeiro é para o código em si, o segundo para dados inicializados e o terceiro para dados não inicializados ([ver mais](https://en.wikipedia.org/wiki/Code_segment)).
+> **NOTA** - No contexto de programação em linguagem de montagem, tem-se que o
+> programa pode ser dividio em até 3 segmentos principais: `.text`, `.data` e
+> `.bss`. O primeiro é para o código em si, o segundo para dados inicializados
+> e o terceiro para dados não inicializados
+> ([ver mais](https://en.wikipedia.org/wiki/Code_segment)).
 
-Para transformar o programa em linaguem de montagem acima em código objeto executável, é possível utitilizar o *assembler* `nasm` e o *linker* `ld`.
+Para transformar o programa em linaguem de montagem acima em código objeto
+executável, é possível utitilizar o *assembler* `nasm` e o *linker* `ld`.
 
 ```
 terminal$ nasm -f elf64 minimal.asm
 terminal$ ld minimal.o -o minimal
 ```
 
-A opção `-f elf64` do comando `nasm` indica o formato de código objeto que deve ser gerado pelo `nasm`.
-Nesse experimeto, o tipo deve ser ELF64, uma vez que a arquitetura da máquina é `x86_64`.
-O programa `nasm` utiliza a descrição em linguagem de montagem `minimal.asm` para criar o código objeto `minimal.o` no formato ELF64.
-Após isso, o programa `ld` processa o código objeto `minimal.o` para criar o arquivo executável `minimal` (nome indicado pela opção `-o`).
+A opção `-f elf64` do comando `nasm` indica o formato de código objeto que deve
+ser gerado pelo `nasm`.
+Nesse experimeto, o tipo deve ser ELF64, uma vez que a arquitetura da máquina é
+`x86_64`.
+O programa `nasm` utiliza a descrição em linguagem de montagem `minimal.asm`
+para criar o código objeto `minimal.o` no formato ELF64.
+Após isso, o programa `ld` processa o código objeto `minimal.o` para criar o
+arquivo executável `minimal` (nome indicado pela opção `-o`).
 
 ```
 terminal$ ./minimal
@@ -373,9 +416,13 @@ terminal$ echo $?
 ```
 
 Como esperado, a execução do programa inicia e termina com sucesso.
-É possível verificar o valor do parâmetro da chamada de sistema `exit(0)` imprimindo com o comando `echo` o conteúdo da variável de ambiente `$?`, que guarda o falor de retorno do último programa executado.
+É possível verificar o valor do parâmetro da chamada de sistema `exit(0)`
+imprimindo com o comando `echo` o conteúdo da variável de ambiente `$?`, que
+guarda o falor de retorno do último programa executado.
 
-> **NOTA** - Como exercício, pode-se verificar que ao alterar a instrução `mov rdi, 0` para, por exemplo, `mov rdi, 1` o valor de retorno verificado pelo comando `echo $?` passa a ser `1`.
+> **NOTA** - Como exercício, pode-se verificar que ao alterar a instrução
+> `mov rdi, 0` para, por exemplo, `mov rdi, 1` o valor de retorno verificado
+> pelo comando `echo $?` passa a ser `1`.
 
 ## Shellcode
 
@@ -450,9 +497,9 @@ terminal$
         section .text               ; segmento de texto
 _start: 
         xor rax, rax                ; fill with 0's
-        push rax                    ; string terminator '\0'
-        push dword "//bi"           ;
-        mov dword [rsp + 4], "n/sh" ; 
+        push rax                    ; push string terminator 0 ~ '\0'
+        push dword "//bi"           ; push the first 4 path bytes
+        mov dword [rsp + 4], "n/sh" ; move right the 4 remaining bytes
         mov al, 59                  ; rax <- execve syscall number 
         mov rdi, rsp                ; write 1o parametro (path)
         xor rsi, rsi                ; write 2o parametro (argv)
@@ -464,8 +511,9 @@ _start:
 ```
 
 ```
-terminal$ objdump -d shell | grep -Po '\s\K[a-f0-9]{2}(?=\s)' | sed 's/^/\\x/g' | perl -pe 's/\r?\n//' | sed 's/$/\n/'
-\x48\x31\xc0\x50\x68\x2f\x2f\x62\x69\xc7\x44\x24\x04\x6e\x2f\x73\x68\xb0\x3b\x48\x89\xe7\x48\x31\xf6\x48\x31\xd2\x0f\x05\xb0\x3c\x48\x31\xff\x0f\x05
+terminal$ objdump -d shell | ./extract.awk
+\x48\x31\xc0\x50\x68\x2f\x2f\x62\x69\xc7\x44\x24\x04\x6e\x2f\x73\x68\xb0\x3b
+\x48\x89\xe7\x48\x31\xf6\x48\x31\xd2\x0f\x05\xb0\x3c\x48\x31\xff\x0f\x05
 terminal$
 ```
 
