@@ -15,7 +15,7 @@ isso pode implicar em acesso superusuário não autorizado.
 
 > **NOTA** - É possível verificar que programas possuem acesso
 > de superusuário com o seguinte comando.
->```
+>```console
 >term@sec$ find /usr -user root -perm -4000 -exec ls -ldb {} \;
 >```
 
@@ -60,7 +60,7 @@ O próximo passo é gerar o código objeto do programa.
 Normalmente, basta utilizar o compilador (nesse caso, o `gcc`) como descrito
 abaixo.
 
-```
+```console
 term@sec$ gcc example.c -o example
 ```
 
@@ -74,7 +74,7 @@ extra do compilador para *buffer overflow*) e `-z execstack` para que o `gcc`
 repasse para o *linker* `ld` a opção `execstack` (para definir que o código
 objeto gerado possua um *stack* executável).
 
-```
+```console
 term@sec$ gcc -fno-stack-protector -z execstack example.c -o example
 ```
 
@@ -91,7 +91,7 @@ associada à variável `buffer`.
 Após isso, o conteúdo em `buffer` é apresentado no terminal pela função
 `printf()`.
 
-```
+```console
 term@sec$ ./example my-content-by-argument
 my-content-by-argument
 ```
@@ -109,7 +109,7 @@ seja alterado.
 Abaixo é demonstrado como utilizar o `python` para criar uma *string* de
 composta por letras `A` de tamanho 70.
 
-```
+```console
 term@sec$ ./example $(python -c "print('A' * 70)")
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 ```
@@ -121,7 +121,7 @@ inicial maior que 512.
 Esse valor deve ser aumentado até que apareca menssagem de falha de
 segmentação.
 
-```
+```console
 term@sec$ ./example $(python -c "print('A' * 519)")
 [...]
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -141,7 +141,7 @@ A seguir, o *debugger* `gdb` é utilizado para carregar o código objeto
 `example` com a opção `--quiet` para suprimir mensagens introdutórias e de
 *copyright*.
 
-```
+```console
 term@sec$ gdb --quiet example
 Reading symbols from example...
 (No debugging symbols found in example)
@@ -297,7 +297,7 @@ Para prosseguir nesse estudo, é necessário conhecer a arquitetura e o sistema
 opereracional utilizado no experimento.
 Isso pode ser feito com a ajuda do comando `uname -svm`.
 
-```
+```console
 term@sec$ uname -svm
 Linux #1 SMP Debian 5.10.92-1 (2022-01-18) x86_64
 ```
@@ -395,7 +395,7 @@ de texto `.text` do programa.
 Para transformar o programa em linaguem de montagem acima em código objeto
 executável, é possível utitilizar o *assembler* `nasm` e o *linker* `ld`.
 
-```
+```console
 term@sec$ nasm -f elf64 minimal.asm
 term@sec$ ld minimal.o -o minimal
 ```
@@ -409,7 +409,7 @@ para criar o código objeto `minimal.o` no formato ELF64.
 Após isso, o programa `ld` processa o código objeto `minimal.o` para criar o
 arquivo executável `minimal` (nome indicado pela opção `-o`).
 
-```
+```console
 term@sec$ ./minimal
 term@sec$ echo $?
 0
@@ -466,7 +466,7 @@ _start: mov rax, 59            ; rax <- execve syscall number
 
 Utilizando o *assembler* `nasm` e o *linker* `ld`.
 
-```
+```console
 term@sec$ nasm -f elf64 shell.asm
 term@sec$ ld shell.o -o shell
 ```
@@ -582,11 +582,10 @@ Disassembly of section .text:
 
 Utilizando o programa utilitário [`extract.awk`](https://github.com/jpzm/class-security/blob/main/util/extract.awk).
 
-```
+```console
 term@sec$ objdump -d shell | ./extract.awk
 \x48\x31\xc0\x50\x68\x2f\x2f\x62\x69\xc7\x44\x24\x04\x6e\x2f\x73\x68\xb0\x3b
 \x48\x89\xe7\x48\x31\xf6\x48\x31\xd2\x0f\x05\xb0\x3c\x48\x31\xff\x0f\x05
-term@sec$
 ```
 
 ```gdb
