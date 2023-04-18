@@ -2,10 +2,10 @@
 
 Proteção de informação e de canais de comunicação é um dos fundamentos de segurança da informação.
 
-## Information Theory
+# Information Theory
 
-## Time Complexity
+# Time Complexity
 
-## Symmetric Encryption
+# Symmetric Encryption
 
-## Asymmetric Encryption
+# Asymmetric Encryption
