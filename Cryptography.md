@@ -4,8 +4,8 @@ Proteção de informação e de canais de comunicação é um dos fundamentos de
 
 # Information Theory
 
-# Time Complexity
-
 # Symmetric Encryption
 
 # Asymmetric Encryption
+
+# Time Complexity
