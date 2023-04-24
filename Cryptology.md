@@ -43,7 +43,7 @@ flowchart LR
     subgraph receiver [Receiver: R]
         direction TB
         X[R.Key: K] --- D
-        D{{"D = g(C, K)"}} --> E
+        D{{"D = g(E, K)"}} --> E
         E[Data: D]
     end
 ```
@@ -68,7 +68,7 @@ flowchart LR
     subgraph receiver [Receiver: R]
         direction TB
         X[R.Private: K] --- D
-        D{{"D = g(C, K)"}} --> E
+        D{{"D = g(E, K)"}} --> E
         E[Data: D]
     end
 ```
