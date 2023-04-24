@@ -4,33 +4,73 @@ Proteção de informação e de canais de comunicação é um dos fundamentos de
 O domínio da criptologia, definida como o estudo da criptografia e da criptoanálise, é necessário para que um profissional da área entenda o que pode ser protegido e o quão robusta é a proteção utilizada.
 A criptografia é prática e o estudo de técnicas para comunicação segura em um ambiente passível de presença de adversários (entidade maliciosa cujo objetivo é impedir a segurança).
 Analisar aspectos de sistemas criptográficos quanto sua robustez à ataques é papel da criptoanálise.
-Especificamente, é uma informação importante sobre o sistema analisado o conhecimento do esforço computacional necessário para violar o sistema.
+Especificamente, é uma informação importante sobre o sistema analisado o conhecimento do esforço computacional necessário para violá-lo.
 
-# Symmetric Encryption
+# Cryptography
 
 ```mermaid
 flowchart LR
-    subgraph Sender
+    subgraph sender [Sender: S]
         A[Data: D]
     end
-    Sender --> Encryption
-    subgraph Encryption
-        B{{"C = f(D, K)"}}
+    sender --> channel;
+    subgraph channel [Channel: C]
+        C[Data: D]
     end
-    Encryption --> Channel
-    subgraph Channel
-        C[Code: C]
-    end
-    Channel --> Decryption
-    subgraph Decryption
-        D{{"D = g(C, K)"}}
-    end
-    Decryption --> Receiver
-    subgraph Receiver
+    channel --> receiver;
+    subgraph receiver [Receiver: R]
         E[Data: D]
     end
 ```
 
-# Asymmetric Encryption
+## Symmetric Encryption
 
-# Time and Space
+```mermaid
+flowchart LR
+    style Y fill:#ffaaaa
+    style X fill:#ffaaaa
+    subgraph sender [Sender: S]
+        direction TB
+        A[Data: D] --> B
+        B{{"E = f(D, K)"}}
+        B --- Y[R.Key: K]
+    end
+    sender --> channel
+    subgraph channel [Channel: C]
+        C[Encrypted Data: E]
+    end
+    channel --> receiver
+    subgraph receiver [Receiver: R]
+        direction TB
+        X[R.Key: K] --- D
+        D{{"D = g(C, K)"}} --> E
+        E[Data: D]
+    end
+```
+
+## Asymmetric Encryption
+
+```mermaid
+flowchart LR
+    style Y fill:#aaffaa
+    style X fill:#ffaaaa
+    subgraph sender [Sender: S]
+        direction TB
+        A[Data: D] --> B
+        B{{"E = f(D, K)"}}
+        B --- Y[R.Public: K]
+    end
+    sender --> channel
+    subgraph channel [Channel: C]
+        C[Encrypted Data: E]
+    end
+    channel --> receiver
+    subgraph receiver [Receiver: R]
+        direction TB
+        X[R.Private: K] --- D
+        D{{"D = g(C, K)"}} --> E
+        E[Data: D]
+    end
+```
+
+# Cryptanalysis
