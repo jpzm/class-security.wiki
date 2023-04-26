@@ -23,6 +23,15 @@ flowchart LR
     end
 ```
 
+$$E=e(D,K)$$
+
+$$D=d(E,K)$$
+
+
+$$e(D,k) = \lbrace \forall x \in D \mid (x + k) \mod n \rbrace$$
+
+$$d(E,k) = \lbrace \forall x \in E \mid (x - k) \mod n \rbrace$$$$
+
 ## Symmetric Encryption
 
 ```mermaid
