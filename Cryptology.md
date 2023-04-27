@@ -82,4 +82,18 @@ flowchart LR
     end
 ```
 
+```python
+>>> e = 7253
+>>> d = 77
+>>> s = 143
+>>> M = 98
+>>> C = M ** e % s
+>>> C
+76
+>>> C ** d % s
+98
+>>>
+```
+
+
 # Cryptanalysis
