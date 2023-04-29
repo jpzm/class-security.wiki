@@ -32,6 +32,12 @@ $$D=d(E,K)$$
 
 ## By Substitution 
 
+| `a` | `b` | `c` | `d` | ... | `w` | `x` | `y` | `z` |
+|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+| `y` | `z` | `a` | `b` | ... | `u` | `v` | `w` | `x` |
+
+> **NOTA** - Mais sobre cifras baseadas em substituição em [Substitution cipher](https://en.wikipedia.org/wiki/Substitution_cipher).
+
 $$e(D,k) = \lbrace \forall x \in D \mid (x + k)\mod n \rbrace$$
 
 $$d(E,k) = \lbrace \forall x \in E \mid (x - k)\mod n \rbrace$$$$
@@ -57,6 +63,8 @@ Ordenando as colunas em relação a chave tem-se o seguinte resultado.
 | `s` | `g` | `!` | `e` | `a` | `s` | `e` |
 
 Dessa forma, a mensagem a ser transmitida seria `h sTsiiaoi  nrilmgan sg!ease`.
+
+> **NOTA** - Mais sobre cifras baseadas em transposição em [Transposition cipher](https://en.wikipedia.org/wiki/Transposition_cipher).
 
 ## Symmetric Encryption
 
