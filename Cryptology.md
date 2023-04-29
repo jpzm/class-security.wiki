@@ -23,9 +23,9 @@ flowchart LR
     end
 ```
 
-$$E=e(D,K)$$
+$$E=F_e(D,K)$$
 
-$$D=d(E,K)$$
+$$D=F_d(E,K)$$
 
 1. **substituição**: ; e
 1. **transposição**: .
@@ -37,10 +37,6 @@ $$D=d(E,K)$$
 | `y` | `z` | `a` | `b` | ... | `u` | `v` | `w` | `x` |
 
 > **NOTA** - Mais sobre cifras baseadas em substituição em [Substitution cipher](https://en.wikipedia.org/wiki/Substitution_cipher).
-
-$$e(D,k) = \lbrace \forall x \in D \mid (x + k)\mod n \rbrace$$
-
-$$d(E,k) = \lbrace \forall x \in E \mid (x - k)\mod n \rbrace$$$$
 
 ## By Transposition
 
@@ -62,7 +58,7 @@ Ordenando as colunas em relação a chave tem-se o seguinte resultado.
 | `i` | `l` | `m` | `g` | `a` | `n` | ` ` |
 | `s` | `g` | `!` | `e` | `a` | `s` | `e` |
 
-Dessa forma, a mensagem a ser transmitida seria `h sTsiiaoi  nrilmgan sg!ease`.
+Dessa forma, a mensagem a ser transmitida poderia ser `h sTsiiaoi  nrilmgan sg!ease`, se organizada na ordem das linhas; ou `hais olgsim!T ges aainnsir e`, se organizada pelas colunas.
 
 > **NOTA** - Mais sobre cifras baseadas em transposição em [Transposition cipher](https://en.wikipedia.org/wiki/Transposition_cipher).
 
@@ -75,7 +71,7 @@ flowchart LR
     subgraph sender [Sender: S]
         direction TB
         A[Data: D] --> B
-        B{{"E = f(D, K)"}}
+        B{{"E = Fe(D, K)"}}
         B --- Y[R.Key: K]
     end
     sender --> channel
@@ -86,10 +82,14 @@ flowchart LR
     subgraph receiver [Receiver: R]
         direction TB
         X[R.Key: K] --- D
-        D{{"D = g(E, K)"}} --> E
+        D{{"D = Fd(E, K)"}} --> E
         E[Data: D]
     end
 ```
+
+$$F_e(D, K) = \lbrace \forall x \in D \mid (x + K)\mod n \rbrace$$
+
+$$F_d(E, K) = \lbrace \forall x \in E \mid (x - K)\mod n \rbrace$$
 
 ## Asymmetric Encryption
 
@@ -100,7 +100,7 @@ flowchart LR
     subgraph sender [Sender: S]
         direction TB
         A[Data: D] --> B
-        B{{"E = f(D, K)"}}
+        B{{"E = Fe(D, K)"}}
         B --- Y[R.Public: K]
     end
     sender --> channel
@@ -111,23 +111,11 @@ flowchart LR
     subgraph receiver [Receiver: R]
         direction TB
         X[R.Private: K] --- D
-        D{{"D = g(E, K)"}} --> E
+        D{{"D = Fd(E, K)"}} --> E
         E[Data: D]
     end
 ```
 
-```python
->>> e = 7253
->>> d = 77
->>> s = 143
->>> M = 98
->>> C = M ** e % s
->>> C
-76
->>> C ** d % s
-98
->>>
-```
 
 
 # Cryptanalysis
