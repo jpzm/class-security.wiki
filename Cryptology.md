@@ -27,10 +27,37 @@ $$E=e(D,K)$$
 
 $$D=d(E,K)$$
 
+1. **substituição**: ; e
+1. **transposição**: .
 
-$$e(D,k) = \lbrace \forall x \in D \mid (x + k) \mod n \rbrace$$
+## By Substitution 
 
-$$d(E,k) = \lbrace \forall x \in E \mid (x - k) \mod n \rbrace$$$$
+$$e(D,k) = \lbrace \forall x \in D \mid (x + k)\mod n \rbrace$$
+
+$$d(E,k) = \lbrace \forall x \in E \mid (x - k)\mod n \rbrace$$$$
+
+## By Transposition
+
+Por exemplo, a mensagem `This is an original message!` com a chave `4165273` é organizada da seguinte forma.
+
+
+| 4 | 1 | 6 | 5 | 2 | 7 | 3 |
+|---|---|---|---|---|---|---|
+| T | h | i | s |   | i | s |
+|   | a | n |   | o | r | i |
+| g | i | n | a | l |   | m |
+| e | s | s | a | g | e | ! |
+
+Ordenando as colunas em relação a chave tem-se o seguinte resultado.
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| h |   | s | T | s | i | i |
+| a | o | i |   |   | n | r |
+| i | l | m | g | a | n |   |
+| s | g | ! | e | a | s | e |
+
+Dessa forma, a mensagem a ser transmitida seria `h sTsiiaoi  nrilmgan sg!ease`.
 
 ## Symmetric Encryption
 
