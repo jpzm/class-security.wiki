@@ -59,7 +59,12 @@ Ordenando as colunas em relação a chave tem-se o seguinte resultado.
 | `i` | `l` | `m` | `g` | `a` | `n` | ` ` |
 | `s` | `g` | `!` | `e` | `a` | `s` | `e` |
 
-Dessa forma, a mensagem a ser transmitida poderia ser `h sTsiiaoi  nrilmgan sg!ease`, se organizada na ordem das linhas; ou `hais olgsim!T ges aainnsir e`, se organizada pelas colunas.
+Dessa forma, a mensagem a ser transmitida pode ser organizada por linhas ou por colunas.
+
+| `4165273` | `This is an original message!` |
+|-----------|--------------------------------|
+|    linhas | `h sTsiiaoi  nrilmgan sg!ease` |
+|   colunas | `hais olgsim!T ges aainnsir e` |
 
 > **NOTA** - Mais sobre cifras baseadas em transposição em [Transposition cipher](https://en.wikipedia.org/wiki/Transposition_cipher).
 
