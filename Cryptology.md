@@ -95,9 +95,9 @@ flowchart LR
     end
 ```
 
-$$F_e(D, K) = \lbrace \forall x \in D \mid (x + K)\mod n \rbrace$$
+$$F_e(D, K:(k,n)) = \lbrace \forall x \in D \mid (x + k)\mod n \rbrace$$
 
-$$F_d(E, K) = \lbrace \forall x \in E \mid (x - K)\mod n \rbrace$$
+$$F_d(E, K:(k,n)) = \lbrace \forall x \in E \mid (x - k)\mod n \rbrace$$
 
 ## Asymmetric Encryption
 
@@ -108,8 +108,8 @@ flowchart LR
     subgraph sender [Sender: S]
         direction TB
         A[Data: D] --> B
-        B{{"E = Fe(D, K)"}}
-        B --- Y[R.Public: K]
+        B{{"E = Fe(D, Ke)"}}
+        B --- Y[R.Public: Ke]
     end
     sender --> channel
     subgraph channel [Channel: C]
@@ -118,12 +118,15 @@ flowchart LR
     channel --> receiver
     subgraph receiver [Receiver: R]
         direction TB
-        X[R.Private: K] --- D
-        D{{"D = Fd(E, K)"}} --> E
+        X[R.Private: Kd] --- D
+        D{{"D = Fd(E, Kd)"}} --> E
         E[Data: D]
     end
 ```
 
+$$F_e(D, K_e:(e,n)) = \lbrace \forall x \in D \mid x^{e}\mod n \rbrace$$
+
+$$F_d(E, K_d:(d,n)) = \lbrace \forall x \in E \mid x^{d}\mod n \rbrace$$
 
 
 # Cryptanalysis
