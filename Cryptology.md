@@ -35,7 +35,7 @@ $$D=F_d(E,K)$$
 |  1  |  2  |  3  |  4  | ... |  23 |  24 |  25 |  26 |
 |-----|-----|-----|-----|-----|-----|-----|-----|-----|
 | `a` | `b` | `c` | `d` | ... | `w` | `x` | `y` | `z` |
-| `y` | `z` | `a` | `b` | ... | `u` | `v` | `w` | `x` |
+| `c` | `d` | `e` | `f` | ... | `y` | `z` | `a` | `b` |
 
 > **NOTA** - Mais sobre cifras baseadas em substituição em [Substitution cipher](https://en.wikipedia.org/wiki/Substitution_cipher).
 
