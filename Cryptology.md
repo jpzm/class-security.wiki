@@ -27,10 +27,12 @@ $$E=F_e(D,K)$$
 
 $$D=F_d(E,K)$$
 
+## Classic
+
 1. **substituição**: ; e
 1. **transposição**: .
 
-## By Substitution 
+### Substitution 
 
 |  1  |  2  |  3  |  4  | ... |  23 |  24 |  25 |  26 |
 |-----|-----|-----|-----|-----|-----|-----|-----|-----|
@@ -39,7 +41,7 @@ $$D=F_d(E,K)$$
 
 > **NOTA** - Mais sobre cifras baseadas em substituição em [Substitution cipher](https://en.wikipedia.org/wiki/Substitution_cipher).
 
-## By Transposition
+### Transposition
 
 Por exemplo, a mensagem `This is an original message!` com a chave `4165273` é organizada da seguinte forma.
 
