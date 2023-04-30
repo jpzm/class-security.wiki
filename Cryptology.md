@@ -27,12 +27,29 @@ $$E=F_e(D,K)$$
 
 $$D=F_d(E,K)$$
 
-## Classic
+## Fundamentals
+
+
+### CIA Triad
+
+1. [data confidentiality](https://en.wikipedia.org/wiki/Data_confidentiality),
+1. [data integrity](https://en.wikipedia.org/wiki/Data_integrity), and
+1. [data availability](https://en.wikipedia.org/wiki/Data_availability)
+
+### Security Properties
+
+1. Confidentiality
+2. Integrity
+3. Availability
+4. Authenticity
+5. Non-repudiation
+
+### Classic Ciphers
 
 1. **substituição**: ; e
 1. **transposição**: .
 
-### Substitution 
+#### Substitution Cipher
 
 |  1  |  2  |  3  |  4  | ... |  23 |  24 |  25 |  26 |
 |-----|-----|-----|-----|-----|-----|-----|-----|-----|
@@ -41,7 +58,7 @@ $$D=F_d(E,K)$$
 
 > **NOTA** - Mais sobre cifras baseadas em substituição em [Substitution cipher](https://en.wikipedia.org/wiki/Substitution_cipher).
 
-### Transposition
+#### Transposition Cipher
 
 Por exemplo, a mensagem `This is an original message!` com a chave `4165273` é organizada da seguinte forma.
 
