@@ -112,9 +112,9 @@ flowchart LR
     end
 ```
 
-$$F_e(D, K:(k,n)) = \lbrace \forall x \in D \mid (x + k)\mod n \rbrace$$
+$$F_e(D, K:(k,n)) = \lbrace \forall x \in D \mid y = (x + k)\mod n \rbrace$$
 
-$$F_d(E, K:(k,n)) = \lbrace \forall x \in E \mid (x - k)\mod n \rbrace$$
+$$F_d(E, K:(k,n)) = \lbrace \forall y \in E \mid x = (y - k)\mod n \rbrace$$
 
 ## Asymmetric Encryption
 
@@ -141,9 +141,9 @@ flowchart LR
     end
 ```
 
-$$F_e(D, K_e:(e,n)) = \lbrace \forall x \in D \mid x^{e}\mod n \rbrace$$
+$$F_e(D, K_e:(e,n)) = \lbrace \forall x \in D \mid y = x^{e}\mod n \rbrace$$
 
-$$F_d(E, K_d:(d,n)) = \lbrace \forall x \in E \mid x^{d}\mod n \rbrace$$
+$$F_d(E, K_d:(d,n)) = \lbrace \forall y \in E \mid x = y^{d}\mod n \rbrace$$
 
 
 # Cryptanalysis
