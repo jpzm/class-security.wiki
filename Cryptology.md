@@ -141,6 +141,12 @@ flowchart LR
     end
 ```
 
+1. Escolher dois números primos $p$ e $q$;
+1. Calcular $n=pq$;
+1. Calcular $\lambda(n)=\text{lcm}(p-1,q-1)$ ([Carmichael's totient function](https://en.wikipedia.org/wiki/Carmichael%27s_totient_function));
+1. Escolher um inteiro $e$ tal que $0 \lt e \lt \lambda(n)$ e $\text{gcd}(e,\lambda(n))=1$; e
+1. Determinar $d$ tal que $de \equiv 1 \mod \lambda(n)$.
+
 $$F_e(D, K_e:(e,n)) = \lbrace \forall x \in D \mid y = x^{e}\mod n \rbrace$$
 
 $$F_d(E, K_d:(d,n)) = \lbrace \forall y \in E \mid x = y^{d}\mod n \rbrace$$
