@@ -14,9 +14,9 @@ flowchart TB
     end
   end
 
-style nid fill:#cfc,stroke:#000
+style nid fill:#8f8,stroke:#000
 style hid fill:#afa,stroke:#000
-style aid fill:#8f8,stroke:#000
+style aid fill:#cfc,stroke:#000
 style did fill:#fff,stroke:#000
 ```
 
