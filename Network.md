@@ -39,3 +39,9 @@ for addr in address:
 for addr in up:
     print(addr)
 ```
+
+## Traceroute
+
+```python
+import socket
+```
